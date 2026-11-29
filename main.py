@@ -16,10 +16,11 @@ Strategy (three engines, one position slot, all pure standard library):
    money is on this market.
 
 2. Deep-dip engine. When flat, a close 60 bps or more below EMA(20) buys
-   $200 of CBBTC. It exits at +30 bps or -80 bps against its fill price.
-   Deep dips are rare, so this fires only a few times a day, but it is the
-   engine that keeps the bot trading (and in profit) while the trend engine
-   waits out a flat or falling stretch.
+   $200 of CBBTC. It exits at +30 bps or -80 bps against its fill price, or
+   after 120 bars if the dip never reverts. Deep dips are rare, so this
+   fires only a few times a day, but it is the engine that keeps the bot
+   trading (and in profit) while the trend engine waits out a flat or
+   falling stretch.
 
 3. Shallow-dip engine. When flat, a close 30 bps or more below EMA(60)
    buys $100, unless the last 30 bars fell more than 40 bps (a freefall
